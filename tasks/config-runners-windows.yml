@@ -91,6 +91,7 @@
             src: "{{ config_toml_new.path }}"
             dest: "{{ gitlab_runner_config_file }}"
             remote_src: true
+            backup: "{{ gitlab_runner_config_backup | bool }}"
 
   always:
     # They hold the runner tokens.
