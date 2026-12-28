@@ -74,6 +74,8 @@
 - name: "(Windows) Add session server section to config"
   community.windows.win_lineinfile:
     dest: "{{ gitlab_runner_config_file }}"
+    validate: "{{ gitlab_runner_config_validate_command }}"
+    backup: "{{ gitlab_runner_config_backup | bool }}"
     regexp: ^\[session_server\]
     line: "[session_server]"
   when: >-
