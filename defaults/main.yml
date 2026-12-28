@@ -87,8 +87,9 @@ gitlab_runner_config_validate_command: "{{ gitlab_runner_executable }} verify -c
 
 # Keep a copy of config.toml before each change the role makes to it, next to
 # it, on every platform: config.toml.<pid>.<date>~ (Linux, macOS) or
-# config.toml.<pid>.<date>.bak (Windows). The copies hold the runner tokens.
-gitlab_runner_config_backup: false
+# config.toml.<pid>.<date>.bak (Windows). The copies hold the runner tokens;
+# set false to keep none.
+gitlab_runner_config_backup: true
 # Remove such copies older than this (find/win_find age: 30d, 4w, ...), also
 # when gitlab_runner_config_backup is false; an empty string keeps them all.
 # Other files next to config.toml are left alone.

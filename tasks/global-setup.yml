@@ -116,8 +116,6 @@
 - name: "Add session server section to config"
   ansible.builtin.lineinfile:
     dest: "{{ gitlab_runner_config_file }}"
-    validate: "{{ gitlab_runner_config_validate_command }}"
-    backup: "{{ gitlab_runner_config_backup | bool }}"
     regexp: ^\[session_server\]
     line: "[session_server]"
   become: "{{ gitlab_runner_system_mode }}"
